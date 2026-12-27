@@ -1,0 +1,93 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #17221f;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: #101916;
+}
+
+header h2 {
+    color: #c9ef75;
+    font-size: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #c9ef75;
+}
+
+.hero {
+    text-align: center;
+    padding: 130px 20px;
+    background: linear-gradient(
+        135deg,
+        #203b32,
+        #52734a
+    );
+}
+
+.hero h1 {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    margin-bottom: 30px;
+}
+
+.download-button {
+    display: inline-block;
+    padding: 18px 30px;
+    background: #c9ef75;
+    color: #17221f;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+.download-button:hover {
+    background: #e1ff9d;
+    transform: translateY(-2px);
+}
+
+.version {
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+section:not(.hero) {
+    text-align: center;
+    padding: 75px 20px;
+}
+
+section h2 {
+    margin-bottom: 20px;
+}
+
+section p {
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #101916;
+}
