@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,16 +9,78 @@
 
     <link rel="stylesheet" href="website/style.css">
     <script src="website/script.js" defer></script>
+
+    <style>
+        /* Account section */
+
+        #account {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .account-container {
+            max-width: 420px;
+            margin: auto;
+            padding: 30px;
+            background: #222;
+            color: white;
+            border-radius: 12px;
+        }
+
+        .account-container input {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 6px;
+            border: 1px solid #555;
+        }
+
+        .account-container button {
+            padding: 12px 18px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .account-button {
+            background: #f5c542;
+            color: #111;
+        }
+
+        .account-secondary {
+            background: #444;
+            color: white;
+        }
+
+        #account-message {
+            margin-top: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .account-container [hidden] {
+            display: none !important;
+        }
+
+        #account-nav {
+            cursor: pointer;
+        }
+    </style>
 </head>
 
 <body>
 
 <header>
     <h2>BZZ</h2>
+
     <nav>
         <a href="#about">About</a>
         <a href="#updates">Updates</a>
         <a href="#download">Download</a>
+        <a href="#account" id="account-nav">Account</a>
     </nav>
 </header>
 
@@ -33,8 +96,95 @@
     <p class="version">Version 1.0.0</p>
 </section>
 
+<!-- PLAYER ACCOUNT -->
+
+<section id="account">
+
+    <div class="account-container">
+
+        <h2>Bzz Account</h2>
+
+        <!-- Authentication interface -->
+
+        <div id="auth-interface">
+
+            <p>Welcome to Bzz Online.</p>
+
+            <input
+                id="email"
+                type="email"
+                placeholder="Email address"
+                autocomplete="email"
+            >
+
+            <input
+                id="password"
+                type="password"
+                placeholder="Password"
+                autocomplete="current-password"
+            >
+
+            <button class="account-button" id="login">
+                Log In
+            </button>
+
+            <button class="account-secondary" id="register">
+                Create Account
+            </button>
+
+        </div>
+
+        <!-- Player profile interface -->
+
+        <div id="profile-interface" hidden>
+
+            <h3>Your Player Profile</h3>
+
+            <p id="player-email"></p>
+
+            <div id="create-profile-interface" hidden>
+
+                <p>Choose your Bzz username.</p>
+
+                <input
+                    id="username"
+                    type="text"
+                    minlength="3"
+                    maxlength="20"
+                    placeholder="Username"
+                >
+
+                <button class="account-button" id="create-profile">
+                    Create Profile
+                </button>
+
+            </div>
+
+            <div id="existing-profile" hidden>
+
+                <h3 id="display-username"></h3>
+
+                <p>Welcome back to Bzz!</p>
+
+                <p id="player-games"></p>
+
+            </div>
+
+            <button class="account-secondary" id="logout">
+                Log Out
+            </button>
+
+        </div>
+
+        <p id="account-message" aria-live="polite"></p>
+
+    </div>
+
+</section>
+
 <section id="about">
     <h2>About the Game</h2>
+
     <p>
         Welcome to Bzz, an adventure where you can
         explore locations, visit stores, and discover
@@ -44,6 +194,7 @@
 
 <section id="updates">
     <h2>Latest Updates</h2>
+
     <p id="update-text">
         Version 1.0.0 - Initial release!
     </p>
@@ -51,6 +202,7 @@
 
 <section id="download">
     <h2>Ready to Play?</h2>
+
     <p>Download Bzz and start your adventure.</p>
 
     <a href="https://github.com/ozzy5895-create/Bzz/releases/latest/download/BzzSetup.exe"
@@ -63,5 +215,212 @@
     <p>© 2026 Bzz Games</p>
 </footer>
 
+<!-- FIREBASE ACCOUNT SYSTEM -->
+
+<script type="module">
+
+import {
+    register,
+    login,
+    logout,
+    observeAuth
+} from "./auth.js";
+
+import {
+    createProfile,
+    getProfile
+} from "./profile.js";
+
+
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const usernameInput = document.getElementById("username");
+
+const authInterface = document.getElementById("auth-interface");
+const profileInterface = document.getElementById("profile-interface");
+
+const createProfileInterface =
+    document.getElementById("create-profile-interface");
+
+const existingProfile =
+    document.getElementById("existing-profile");
+
+const message = document.getElementById("account-message");
+
+
+function showMessage(text) {
+    message.textContent = text;
+}
+
+
+// LOGIN
+
+document.getElementById("login").onclick = async () => {
+
+    try {
+
+        await login(
+            emailInput.value.trim(),
+            passwordInput.value
+        );
+
+        showMessage("Logged in successfully!");
+
+    } catch (error) {
+
+        showMessage(error.message);
+
+    }
+
+};
+
+
+// REGISTER
+
+document.getElementById("register").onclick = async () => {
+
+    try {
+
+        await register(
+            emailInput.value.trim(),
+            passwordInput.value
+        );
+
+        showMessage("Account created successfully!");
+
+    } catch (error) {
+
+        showMessage(error.message);
+
+    }
+
+};
+
+
+// LOGOUT
+
+document.getElementById("logout").onclick = async () => {
+
+    try {
+
+        await logout();
+
+        showMessage("Logged out successfully!");
+
+    } catch (error) {
+
+        showMessage(error.message);
+
+    }
+
+};
+
+
+// CREATE PLAYER PROFILE
+
+document.getElementById("create-profile").onclick = async () => {
+
+    const username = usernameInput.value.trim();
+
+    if (username.length < 3 || username.length > 20) {
+
+        showMessage("Username must be between 3 and 20 characters.");
+
+        return;
+
+    }
+
+    const button = document.getElementById("create-profile");
+    button.disabled = true;
+
+    try {
+
+        await createProfile(username);
+
+        showMessage("Player profile created successfully!");
+
+        const profile = await getProfile();
+
+        displayProfile(profile);
+
+    } catch (error) {
+
+        showMessage(error.message);
+
+        button.disabled = false;
+
+    }
+
+};
+
+
+// DISPLAY PROFILE
+
+function displayProfile(profile) {
+
+    createProfileInterface.hidden = true;
+    existingProfile.hidden = false;
+
+    document.getElementById("display-username").textContent =
+        profile.username;
+
+    document.getElementById("player-games").textContent =
+        "Games played: " + profile.gamesPlayed;
+
+}
+
+
+// TRACK AUTHENTICATION
+
+observeAuth(async (user) => {
+
+    message.textContent = "";
+
+    if (user) {
+
+        authInterface.hidden = true;
+        profileInterface.hidden = false;
+
+        document.getElementById("player-email").textContent =
+            "Signed in as " + user.email;
+
+        try {
+
+            const profile = await getProfile();
+
+            if (profile) {
+
+                displayProfile(profile);
+
+            } else {
+
+                existingProfile.hidden = true;
+                createProfileInterface.hidden = false;
+
+                document.getElementById("create-profile").disabled = false;
+
+            }
+
+        } catch (error) {
+
+            showMessage(error.message);
+
+        }
+
+    } else {
+
+        authInterface.hidden = false;
+        profileInterface.hidden = true;
+
+        createProfileInterface.hidden = true;
+        existingProfile.hidden = true;
+
+    }
+
+});
+
+</script>
+
 </body>
 </html>
+
