@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bzz | Player Profile</title>
+
+    <style>
+        body {
+            background: #111;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .profile {
+            background: #222;
+            padding: 35px;
+            border-radius: 12px;
+            width: 320px;
+            text-align: center;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            box-sizing: border-box;
+            border-radius: 6px;
+        }
+
+        input {
+            border: none;
+        }
+
+        button {
+            background: #f5c542;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="profile">
+    <h1>BZZ</h1>
+    <h2>Player Profile</h2>
+
+    <p id="email"></p>
+
+    <input
+        id="username"
+        type="text"
+        maxlength="20"
+        minlength="3"
+        placeholder="Choose a username"
+    >
+
+    <button id="create">Create Profile</button>
+
+    <p id="message"></p>
+</div>
+
+<script type="module">
+
+import { auth } from "./firebase.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+    createProfile,
+    getProfile
+} from "./profile.js";
+
+const email = document.getElementById("email");
+const username = document.getElementById("username");
+const message = document.getElementById("message");
+const createButton = document.getElementById("create");
+
+let currentUser = null;
+
+onAuthStateChanged(auth, async (user) => {
+
+    if (!user) {
+        window.location.href = "./login.html";
+        return;
+    }
+
+    currentUser = user;
+    email.textContent = "Signed in as " + user.email;
+
+    try {
+        const profile = await getProfile();
+
+        if (profile) {
+            username.value = profile.username;
+            message.textContent = "Profile already created!";
+            createButton.disabled = true;
+        }
+    } catch (error) {
+        message.textContent = error.message;
+    }
+});
+
+createButton.onclick = async () => {
+
+    if (!currentUser) return;
+
+    const name = username.value.trim();
+
+    if (name.length < 3 || name.length > 20) {
+        message.textContent =
+            "Username must be 3–20 characters.";
+        return;
+    }
+
+    createButton.disabled = true;
+
+    try {
+        await createProfile(name);
+
+        message.textContent =
+            "Your Bzz player profile was created!";
+
+    } catch (error) {
+        message.textContent = error.message;
+        createButton.disabled = false;
+    }
+};
+
+</script>
+
+</body>
+</html>
