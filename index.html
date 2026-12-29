@@ -6,109 +6,191 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Bzz - Official Game</title>
+    <meta name="description" content="Explore the world of Bzz. Discover, play and have fun.">
 
     <link rel="stylesheet" href="website/style.css">
     <script src="website/script.js" defer></script>
-
-    <style>
-        /* Account section */
-
-        #account {
-            padding: 60px 20px;
-            text-align: center;
-        }
-
-        .account-container {
-            max-width: 420px;
-            margin: auto;
-            padding: 30px;
-            background: #222;
-            color: white;
-            border-radius: 12px;
-        }
-
-        .account-container input {
-            display: block;
-            width: 100%;
-            box-sizing: border-box;
-            padding: 12px;
-            margin: 12px 0;
-            border-radius: 6px;
-            border: 1px solid #555;
-        }
-
-        .account-container button {
-            padding: 12px 18px;
-            margin: 5px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .account-button {
-            background: #f5c542;
-            color: #111;
-        }
-
-        .account-secondary {
-            background: #444;
-            color: white;
-        }
-
-        #account-message {
-            margin-top: 15px;
-            overflow-wrap: anywhere;
-        }
-
-        .account-container [hidden] {
-            display: none !important;
-        }
-
-        #account-nav {
-            cursor: pointer;
-        }
-    </style>
 </head>
 
 <body>
 
-<header>
-    <h2>BZZ</h2>
+<header class="navbar">
+    <a href="#" class="logo">BZZ<span>.</span></a>
 
     <nav>
         <a href="#about">About</a>
+        <a href="#characters">Characters</a>
         <a href="#updates">Updates</a>
         <a href="#download">Download</a>
-        <a href="#account" id="account-nav">Account</a>
+        <a href="#account" class="nav-account">Account</a>
     </nav>
 </header>
 
+<!-- HERO -->
+
 <section class="hero">
-    <h1>Welcome to Bzz.</h1>
-    <p>Explore. Discover. Play.</p>
 
-    <a href="https://github.com/ozzy5895-create/Bzz/releases/latest/download/BzzSetup.exe"
-       class="download-button">
-        Download for Windows
-    </a>
+    <div class="hero-content">
 
-    <p class="version">Version 1.0.1</p>
+        <div class="eyebrow">
+            ✦ THE OFFICIAL BZZ EXPERIENCE
+        </div>
+
+        <h1>
+            Welcome to<br>
+            <span>the world of Bzz.</span>
+        </h1>
+
+        <p>
+            Explore strange places, discover new things,
+            and experience an adventure unlike any other.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="https://github.com/ozzy5895-create/Bzz/releases/latest/download/BzzSetup.exe"
+               class="download-button">
+                Download Bzz <span>→</span>
+            </a>
+
+            <a href="#about" class="secondary-button">
+                Discover Bzz
+            </a>
+
+        </div>
+
+        <div class="version">
+            <span class="status-dot"></span>
+            Currently available: Version 1.0.1
+        </div>
+
+    </div>
+
+    <div class="hero-decoration">
+        <div class="floating-star star-one">✦</div>
+        <div class="floating-star star-two">✧</div>
+        <div class="floating-star star-three">✦</div>
+
+        <div class="hero-orb">
+            BZZ!
+        </div>
+    </div>
+
 </section>
 
-<!-- PLAYER ACCOUNT -->
 
-<section id="account">
+<!-- ABOUT -->
+
+<section id="about" class="content-section">
+
+    <div class="section-heading">
+        <span class="eyebrow">WHAT IS BZZ?</span>
+
+        <h2>
+            A world full of <span>possibilities.</span>
+        </h2>
+
+        <p>
+            Welcome to Bzz, an adventure where you can
+            explore locations, visit stores, and discover
+            new things.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card feature-purple">
+            <div class="feature-icon">🌎</div>
+            <h3>Explore</h3>
+            <p>Discover different locations and explore the world of Bzz.</p>
+        </div>
+
+        <div class="feature-card feature-orange">
+            <div class="feature-icon">🛒</div>
+            <h3>Discover</h3>
+            <p>Visit stores and uncover what the game has to offer.</p>
+        </div>
+
+        <div class="feature-card feature-blue">
+            <div class="feature-icon">🎮</div>
+            <h3>Play</h3>
+            <p>Jump into the experience and make your own adventure.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CHARACTERS -->
+
+<section id="characters" class="characters-section">
+
+    <div class="section-heading">
+        <span class="eyebrow">THE CAST</span>
+
+        <h2>
+            Meet the <span>characters.</span>
+        </h2>
+
+        <p>
+            The world of Bzz wouldn't be the same without them.
+        </p>
+    </div>
+
+    <div class="character-grid">
+
+        <div class="character-card character-one">
+            <img
+                src="website/images/character-1.png"
+                alt="Bzz character one"
+            >
+            <div class="character-caption">
+                <h3>Character One</h3>
+                <p>Part of the Bzz universe.</p>
+            </div>
+        </div>
+
+        <div class="character-card character-two">
+            <img
+                src="website/images/character-2.png"
+                alt="Bzz character two"
+            >
+            <div class="character-caption">
+                <h3>Character Two</h3>
+                <p>Part of the Bzz universe.</p>
+            </div>
+        </div>
+
+        <div class="character-card character-three">
+            <img
+                src="website/images/character-3.png"
+                alt="Bzz character three"
+            >
+            <div class="character-caption">
+                <h3>Character Three</h3>
+                <p>Part of the Bzz universe.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ACCOUNT -->
+
+<section id="account" class="account-section">
 
     <div class="account-container">
 
-        <h2>Bzz Account</h2>
-
-        <!-- Authentication interface -->
+        <div class="section-heading">
+            <span class="eyebrow">BZZ ONLINE</span>
+            <h2>Your <span>Bzz account.</span></h2>
+            <p>Sign in to access your player profile.</p>
+        </div>
 
         <div id="auth-interface">
-
-            <p>Welcome to Bzz Online.</p>
 
             <input
                 id="email"
@@ -124,17 +206,20 @@
                 autocomplete="current-password"
             >
 
-            <button class="account-button" id="login">
-                Log In
-            </button>
+            <div class="account-actions">
 
-            <button class="account-secondary" id="register">
-                Create Account
-            </button>
+                <button class="account-button" id="login">
+                    Log In
+                </button>
+
+                <button class="account-secondary" id="register">
+                    Create Account
+                </button>
+
+            </div>
 
         </div>
 
-        <!-- Player profile interface -->
 
         <div id="profile-interface" hidden>
 
@@ -182,63 +267,151 @@
 
 </section>
 
-<section id="about">
-    <h2>About the Game</h2>
 
-    <p>
-        Welcome to Bzz, an adventure where you can
-        explore locations, visit stores, and discover
-        new things.
-    </p>
-</section>
+<!-- UPDATES -->
 
-<section id="updates">
-    <h2>Latest Updates</h2>
+<section id="updates" class="updates-section">
 
-    <p id="update-text">
-        Version 1.0.1 - Latest release!<br>
-        Version 1.0.0 - Initial release!
-    </p>
-</section>
+    <div class="section-heading">
+        <span class="eyebrow">DEVELOPMENT LOG</span>
+        <h2>What's <span>new?</span></h2>
+    </div>
 
-<section id="youtube">
-    <h2>Bad Eggs — Official YouTube Channel</h2>
+    <div class="update-card">
 
-    <p>
-        Follow Super_ur_mom 360 Fahrenheit the 3rd
-        for Bad Eggs videos, gameplay, and updates.
-    </p>
+        <div class="update-top">
+            <span class="update-tag">LATEST RELEASE</span>
+            <span class="update-version">1.0.1</span>
+        </div>
 
-    <a
-        href="https://www.youtube.com/@super_ur_mom2.0degrees/videos"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="download-button"
-    >
-        Visit Our YouTube Channel
-    </a>
-</section>
+        <h3>Bzz Version 1.0.1</h3>
 
-<section id="download">
-    <h2>Ready to Play?</h2>
+        <p>
+            The latest version of Bzz is now available!
+            Download the newest release to get started.
+        </p>
 
-    <p>Download Bzz and start your adventure.</p>
-
-    <a href="https://github.com/ozzy5895-create/Bzz/releases/latest/download/BzzSetup.exe"
-       class="download-button">
-        Download Game
-    </a>
-    <p>
-        Looking for an older version?
-        <a href="https://github.com/ozzy5895-create/Bzz/releases">
-            View Previous Releases
+        <a href="https://github.com/ozzy5895-create/Bzz/releases/latest"
+           target="_blank"
+           rel="noopener noreferrer">
+            View release details →
         </a>
-    </p>
+
+    </div>
+
+    <div class="update-card older-update">
+
+        <div class="update-top">
+            <span class="update-tag">INITIAL RELEASE</span>
+            <span class="update-version">1.0.0</span>
+        </div>
+
+        <h3>Bzz Version 1.0.0</h3>
+
+        <p>
+            The original release of Bzz.
+        </p>
+
+        <a href="https://github.com/ozzy5895-create/Bzz/releases">
+            View previous releases →
+        </a>
+
+    </div>
+
 </section>
+
+
+<!-- YOUTUBE -->
+
+<section id="youtube" class="youtube-section">
+
+    <div class="youtube-content">
+
+        <span class="eyebrow">FOLLOW THE ADVENTURE</span>
+
+        <h2>
+            More Bzz.<br>
+            More <span>Bad Eggs.</span>
+        </h2>
+
+        <p>
+            Follow Super_ur_mom 360 Fahrenheit the 3rd
+            for Bad Eggs videos, gameplay, and updates.
+        </p>
+
+        <a
+            href="https://www.youtube.com/@super_ur_mom2.0degrees/videos"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="youtube-button"
+        >
+            Visit YouTube Channel →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- DOWNLOAD -->
+
+<section id="download" class="download-section">
+
+    <div class="download-box">
+
+        <span class="eyebrow">YOUR ADVENTURE STARTS HERE</span>
+
+        <h2>Ready to enter <span>Bzz?</span></h2>
+
+        <p>
+            Download the latest version and start exploring.
+        </p>
+
+        <a
+            href="https://github.com/ozzy5895-create/Bzz/releases/latest/download/BzzSetup.exe"
+            class="download-button"
+        >
+            Download for Windows →
+        </a>
+
+        <p class="download-note">
+            Windows PC · Version 1.0.1
+        </p>
+
+        <a
+            href="https://github.com/ozzy5895-create/Bzz/releases"
+            class="previous-releases"
+        >
+            Looking for an older version? View previous releases.
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
 
 <footer>
-    <p>© 2026 Bzz Games</p>
+
+    <a href="#" class="logo">BZZ<span>.</span></a>
+
+    <p>Made for fun. Built with imagination.</p>
+
+    <div class="footer-links">
+        <a href="https://github.com/ozzy5895-create/Bzz"
+           target="_blank"
+           rel="noopener noreferrer">GitHub</a>
+
+        <a href="https://www.youtube.com/@super_ur_mom2.0degrees/videos"
+           target="_blank"
+           rel="noopener noreferrer">YouTube</a>
+    </div>
+
+    <p class="copyright">© 2026 Bzz Games. All rights reserved.</p>
+
 </footer>
+
 
 <!-- FIREBASE ACCOUNT SYSTEM -->
 
@@ -311,7 +484,9 @@ document.getElementById("register").onclick = async () => {
             passwordInput.value
         );
 
-        showMessage("Account created! Check your email for the verification link.");
+        showMessage(
+            "Account created! Check your email for the verification link."
+        );
 
     } catch (error) {
 
@@ -448,4 +623,3 @@ observeAuth(async (user) => {
 
 </body>
 </html>
-
