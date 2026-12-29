@@ -89,7 +89,7 @@ nav a:hover {
 /* HERO */
 
 .hero {
-    min-height: 650px;
+    min-height: 680px;
     padding: 110px 10%;
     display: flex;
     justify-content: space-between;
@@ -98,9 +98,23 @@ nav a:hover {
     overflow: hidden;
 
     background:
-        radial-gradient(ellipse at 80% 40%, rgba(157, 93, 255, 0.28), transparent 45%),
-        radial-gradient(ellipse at 10% 80%, rgba(255, 117, 187, 0.13), transparent 40%),
-        linear-gradient(135deg, #17102d, #241344 55%, #15102b);
+        radial-gradient(circle at 78% 45%, rgba(139, 92, 246, 0.30), transparent 32%),
+        radial-gradient(circle at 15% 85%, rgba(255, 105, 180, 0.18), transparent 35%),
+        radial-gradient(circle at 50% 0%, rgba(65, 120, 255, 0.13), transparent 45%),
+        linear-gradient(135deg, #100b25 0%, #21113e 50%, #10152e 100%);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    right: 8%;
+    top: 15%;
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.08);
+    filter: blur(80px);
+    pointer-events: none;
 }
 
 .hero-content {
@@ -154,18 +168,18 @@ nav a:hover {
     border-radius: 14px;
     font-size: 15px;
     font-weight: 900;
-    transition: 0.25s;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
 .download-button {
     background: linear-gradient(135deg, #ffad65, #ff77a8);
     color: #25112b;
-    box-shadow: 0 8px 30px rgba(255, 117, 187, 0.2);
+    box-shadow: 0 8px 30px rgba(255, 117, 187, 0.25);
 }
 
 .download-button:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 35px rgba(255, 117, 187, 0.35);
+    box-shadow: 0 12px 40px rgba(255, 117, 187, 0.45);
 }
 
 .download-button span {
@@ -173,13 +187,15 @@ nav a:hover {
 }
 
 .secondary-button {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.16);
     color: white;
+    backdrop-filter: blur(12px);
 }
 
 .secondary-button:hover {
-    background: rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.14);
+    transform: translateY(-3px);
 }
 
 .version {
@@ -196,6 +212,7 @@ nav a:hover {
     border-radius: 50%;
     background: #7de9a2;
     margin-right: 8px;
+    box-shadow: 0 0 12px rgba(125, 233, 162, 0.7);
 }
 
 
@@ -209,6 +226,7 @@ nav a:hover {
     justify-content: center;
     position: relative;
     margin-right: 5%;
+    z-index: 1;
 }
 
 .hero-orb {
@@ -222,16 +240,21 @@ nav a:hover {
     font-weight: 900;
     color: white;
     background: linear-gradient(135deg, #a879ff, #ed76bd, #ffad65);
-    box-shadow: 0 0 100px rgba(168,121,255,0.35);
+    border: 1px solid rgba(255,255,255,0.35);
+    box-shadow:
+        0 0 45px rgba(168,121,255,0.35),
+        0 0 100px rgba(237,118,189,0.20),
+        inset 0 0 35px rgba(255,255,255,0.15);
     transform: rotate(-10deg);
-    animation: float 5s ease-in-out infinite;
+    animation: float 6s ease-in-out infinite;
 }
 
 .floating-star {
     position: absolute;
     color: #ffd17b;
     font-size: 38px;
-    animation: float 4s ease-in-out infinite;
+    animation: float 5s ease-in-out infinite;
+    text-shadow: 0 0 18px currentColor;
 }
 
 .star-one {
@@ -261,6 +284,7 @@ nav a:hover {
         transform: translateY(-18px) rotate(5deg);
     }
 }
+
 
 
 /* GENERAL SECTIONS */
