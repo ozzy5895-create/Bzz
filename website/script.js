@@ -1,8 +1,8 @@
 
 const game = {
     name: "Bzz",
-    version: "1.0.0",
-    latestUpdate: "Initial release!"
+    version: "1.0.1",
+    latestUpdate: "Firebase player accounts and saved game progress!"
 };
 
 document.title = game.name + " - Official Game";
